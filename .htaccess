@@ -1,0 +1,168 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Enable CORS for API requests
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+
+    # Handle preflight OPTIONS requests
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule ^(.*)$ $1 [R=200,L]
+
+    # ==========================
+    # Laravel Storage Images Routes
+    # ==========================
+    RewriteCond %{REQUEST_URI} ^/storage/(covers|default_images|family_pictures|images|logos|news_images|occasion_covers|profile_images|profile_picture|profiles)/(.*)$
+    RewriteCond %{DOCUMENT_ROOT}/shagertk_project/storage/app/public/%1/%2 -f
+    RewriteRule ^storage/(.*)$ /shagertk_project/storage/app/public/$1 [L]
+
+    RewriteCond %{REQUEST_URI} ^/storage/(covers|default_images|family_pictures|images|logos|news_images|occasion_covers|profile_images|profile_picture|profiles)/(.*)$
+    RewriteCond %{DOCUMENT_ROOT}/shagertk_project/storage/app/public/%1/%2 -d
+    RewriteRule ^storage/(.*)$ /shagertk_project/storage/app/public/$1 [L]
+
+    RewriteCond %{REQUEST_URI} ^/storage/(.*)$
+    RewriteCond %{DOCUMENT_ROOT}/shagertk_project/storage/app/public/$1 !-f
+    RewriteCond %{DOCUMENT_ROOT}/shagertk_project/storage/app/public/$1 !-d
+    RewriteRule ^storage/(.*)$ storage-proxy.php?path=$1 [L,QSA]
+
+    # ==========================
+    # Direct access to Laravel public directory
+    # ==========================
+    RewriteCond %{REQUEST_URI} ^/public/(.*)$
+    RewriteCond %{DOCUMENT_ROOT}/shagertk_project/public/$1 -f
+    RewriteRule ^public/(.*)$ /shagertk_project/public/$1 [L]
+
+    # ==========================
+    # Redirect API requests to Laravel backend
+    # ==========================
+    RewriteCond %{REQUEST_URI} ^/api/(.*)$ [OR]
+    RewriteCond %{REQUEST_URI} ^/admin/(.*)$ [OR]
+    RewriteCond %{REQUEST_URI} ^/dashboard/(.*)$ [OR]
+    RewriteCond %{REQUEST_URI} ^/auth/(.*)$ [OR]
+    RewriteCond %{REQUEST_URI} ^/sanctum/(.*)$ [OR]
+    RewriteCond %{REQUEST_URI} ^/broadcasting/(.*)$ [OR]
+    RewriteCond %{REQUEST_URI} ^/livewire/(.*)$
+    RewriteRule ^(.*)$ /shagertk_project/public/$1 [L]
+
+    # Handle Laravel backend routes
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{QUERY_STRING} route= [OR]
+    RewriteCond %{REQUEST_URI} ^/laravel/(.*)$
+    RewriteRule ^(.*)$ /shagertk_project/public/$1 [L]
+
+    # Redirect to Home.html for root access
+    RewriteCond %{REQUEST_URI} ^/$
+    RewriteRule ^$ Home.html [L,R=301]
+
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Serve static frontend files directly
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteCond %{REQUEST_URI} !\.(php)$
+    RewriteRule ^(.*)$ $1 [L]
+
+    # If static file not found in root, try Laravel public directory
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_URI} \.(css|js|png|jpg|jpeg|gif|ico|svg|webp|bmp|tiff|woff|woff2|ttf|eot)$
+    RewriteCond %{DOCUMENT_ROOT}/shagertk_project/public%{REQUEST_URI} -f
+    RewriteRule ^(.*)$ /shagertk_project/public/$1 [L]
+
+    # Serve images from Laravel public/images
+    RewriteCond %{REQUEST_URI} ^/images/(.*)$
+    RewriteCond %{DOCUMENT_ROOT}/shagertk_project/public/images/$1 -f
+    RewriteRule ^images/(.*)$ /shagertk_project/public/images/$1 [L]
+
+    # Serve images from uploads directory
+    RewriteCond %{REQUEST_URI} ^/uploads/(.*)$
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^(.*)$ $1 [L]
+
+    # Serve images from assets directory
+    RewriteCond %{REQUEST_URI} ^/assets/(.*)$
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^(.*)$ $1 [L]
+
+    # Serve static files from Laravel public
+    RewriteCond %{REQUEST_URI} ^/(css|js|fonts|build)/(.*)$
+    RewriteCond %{DOCUMENT_ROOT}/shagertk_project/public/$1/$2 -f
+    RewriteRule ^(css|js|fonts|build)/(.*)$ /shagertk_project/public/$1/$2 [L]
+
+    # Handle frontend routing
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !\.(css|js|png|jpg|jpeg|gif|ico|svg|webp|bmp|tiff|woff|woff2|ttf|eot)$
+    RewriteCond %{REQUEST_URI} !^/api/
+    RewriteCond %{REQUEST_URI} !^/admin/
+    RewriteCond %{REQUEST_URI} !^/dashboard/
+    RewriteCond %{REQUEST_URI} !^/auth/
+    RewriteCond %{REQUEST_URI} !^/storage/
+    RewriteCond %{REQUEST_URI} !^/sanctum/
+    RewriteCond %{REQUEST_URI} !^/broadcasting/
+    RewriteCond %{REQUEST_URI} !^/livewire/
+    RewriteRule ^ index.php [L]
+
+    # Security headers
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Set proper MIME types for images
+    <IfModule mod_mime.c>
+        AddType image/jpeg .jpg .jpeg
+        AddType image/png .png
+        AddType image/gif .gif
+        AddType image/svg+xml .svg
+        AddType image/webp .webp
+        AddType image/x-icon .ico
+        AddType image/bmp .bmp
+        AddType image/tiff .tiff .tif
+    </IfModule>
+
+    # Cache static assets including images
+    <FilesMatch "\.(css|js|png|jpg|jpeg|gif|ico|svg|webp|bmp|tiff|woff|woff2|ttf|eot)$">
+        ExpiresActive On
+        ExpiresDefault "access plus 1 month"
+        Header set Cache-Control "public, immutable"
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
+
+    # Allow access to image files
+    <FilesMatch "\.(png|jpg|jpeg|gif|ico|svg|webp|bmp|tiff)$">
+        Order allow,deny
+        Allow from all
+        Satisfy Any
+    </FilesMatch>
+
+    # Prevent access to sensitive files
+    <FilesMatch "\.(env|log|md|txt)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+
+    # Prevent access to Laravel internal directories
+RedirectMatch 403 ^/shagertk_project/storage/(?!app/public).*
+
+# Serve profile pictures
+RewriteCond %{REQUEST_URI} ^/uploads/profile_picture/(.*)$
+RewriteCond %{DOCUMENT_ROOT}/shagertk_project/public/uploads/profile_picture/$1 -f
+RewriteRule ^uploads/profile_picture/(.*)$ uploads/profile_picture/$1 [L]
+
+</IfModule>

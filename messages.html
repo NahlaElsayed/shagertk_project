@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرسائل</title>
+
+    <!-- Css -->
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/messages.css">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- tab image -->
+    <link rel="icon" type="image/png" href="images/Asset 141.png">
+
+    <!-- googlefont-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+</head>
+
+<body style="height: 100vh;">
+
+    <div class="custom-container mt-4">
+        <div class="d-flex align-items-center bg-white py-3 rounded-pill">
+            <div class="search-bar d-flex align-items-center position-relative">
+                <i class="bi bi-search search-icon px-3 position-absolute"></i> <input type="search" name="" id=""
+                    class="form-control search-input rounded-pill" placeholder="البحث ..">
+            </div>
+            <div class="d-flex align-items-center gap-3 mx-4">
+                <span>
+                    <a href="settings.html">
+                        <img id="platformLogo" src="images/Asset 80.png" alt="Logo" class="img-fluid rounded-pill"
+                            style="width: 120px; object-fit: cover;">
+                    </a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar d-lg-flex flex-column" id="sidebar">
+        <div class="logo p-3">
+            <img src="images/Asset 80.png" alt="Logo" class="img-fluid">
+        </div>
+        <!-- Close Button -->
+        <button id="close" class="btn btn-link sidebar-close">
+            <i class="fas fa-times fa-lg"></i>
+        </button>
+        <ul class="nav flex-column px-3">
+            <li class="nav-item d-flex align-items-center gap-2 mt-3 ">
+                <img src="images/Dashboard.png" alt="" class="icon">
+                <a href="AdminDashboard.html" class="nav-link">نظرة عامة</a>
+            </li>
+            <li class="active nav-item d-flex align-items-center gap-2">
+                <img src="images/stash_inbox (1).png" alt="" class="icon">
+                <a href="messages.html" class="nav-link">الرسائل</a>
+            </li>
+            <li class="nav-item d-flex align-items-center gap-2">
+                <img src="images/hugeicons_tree-06.png" alt="" class="icon">
+                <a href="content.html" class="nav-link">إدارة الاشجار</a>
+            </li>
+            <li class=" nav-item d-flex align-items-center gap-2 ">
+                <img src="images/Users Icon.png" alt="" class="icon">
+                <a href="users.html" class="nav-link">المستخدمين</a>
+            </li>
+            <li class="nav-item d-flex align-items-center gap-2">
+                <img src="images/tabler_link-plus.png" alt="" class="icon">
+                <a href="invitations.html" class="nav-link">الدعوات</a>
+            </li>
+            <li class="nav-item d-flex align-items-center gap-2">
+                <img src="images/Sales Icon.png" alt="" class="icon">
+                <a href="reports.html" class="nav-link">التقارير</a>
+            </li>
+            <li class="nav-item d-flex align-items-center gap-2">
+                <img src="images/eos-icons_subscriptions-created-outlined.png" alt="" class="icon">
+                <a href="subscriptions.html" class="nav-link">الإشتراكات</a>
+            </li>
+            <li class="nav-item d-flex align-items-center gap-2">
+                <img src="images/190 (1).png" alt="" class="icon">
+                <a href="payments.html" class="nav-link">المدفوعات والعروض </a>
+            </li>
+            <li class="nav-item d-flex align-items-center gap-2">
+                <img src="images/icon-wrapper (1).png" alt="" class="icon">
+                <a href="settings.html" class="nav-link">الإعدادات</a>
+            </li>
+        </ul>
+        <ul class="nav flex-column px-3">
+            <li class="nav-item d-flex align-items-center gap-2 my-3">
+                <img src="images/Frame (3).png" alt="" class="icon">
+                <a href="#" class="nav-link text-danger">تسجيل الخروج</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <!-- Navbar for mobile -->
+        <nav class="navbar my-3 d-lg-none">
+            <div class="container-fluid">
+                <span class="navbar-brand fw-bold"> الرسائل</span>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-primary btn-sm" id="mobileFilterToggle" title="فلترة الرسائل">
+                        <i class="bi bi-sliders"></i>
+                    </button>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar"
+                        aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">
+                        <i class="fas fa-bars text-dark"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+
+        <div class="container-fluid">
+
+            <div class="d-flex justify-content-between align-items-center my-4">
+                <h1 style="color: rgba(39, 58, 65, 1); font-size: 24px;">
+                    الرسائل
+                </h1>
+                
+                <!-- زر الفلتر -->
+                <div class="filter-container">
+                    <button class="btn btn-primary d-none d-lg-flex align-items-center gap-2" id="filterToggle" title="فلترة الرسائل">
+                        <i class="bi bi-sliders"></i>
+                        <span>فلتر</span>
+                        <span id="filterCount" style="display: none;">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- لوحة الفلاتر -->
+            <div class="card mb-4" id="filterPanel" style="display: none;">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0"><i class="bi bi-funnel me-2"></i>فلترة الرسائل</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">نوع الرسالة</label>
+                            <select class="form-select" id="messageTypeFilter">
+                                <option value="">جميع الأنواع</option>
+                                <option value="behavioral">سلوكية</option>
+                                <option value="technical">فنية</option>
+                                <option value="financial">مالية</option>
+                                <option value="inquiry">استفسار</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">الحالة</label>
+                            <select class="form-select" id="statusFilter">
+                                <option value="">جميع الحالات</option>
+                                <option value="answered">تم الرد</option>
+                                <option value="under_review">تحت المراجعة</option>
+                                <option value="unanswered">لم يتم الرد</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">اسم الشجرة</label>
+                            <input type="text" class="form-control" id="treeNameFilter" placeholder="ابحث في اسم الشجرة">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">اسم المستخدم</label>
+                            <input type="text" class="form-control" id="userNameFilter" placeholder="ابحث في اسم المستخدم">
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <button class="btn btn-success" id="applyFilters">
+                            <i class="bi bi-check-circle me-1"></i>تطبيق الفلاتر
+                        </button>
+                        <button class="btn btn-outline-secondary" id="clearFilters">
+                            <i class="bi bi-x-circle me-1"></i>مسح الفلاتر
+                        </button>
+                        <button class="btn btn-outline-danger" id="hideFilters">
+                            <i class="bi bi-eye-slash me-1"></i>إخفاء
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول الرسائل -->
+            <div class="programmes-table table-responsive">
+                <table class="table table-responsive table-borderless bg-white shadow-sm">
+                    <thead class="text-center">
+                        <tr>
+                            <th>اسم المستخدم</th>
+                            <th>رقم الجوال</th>
+                            <th>اسم الشجرة</th>
+                            <th>نوع الرسالة</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody class="fade-table"></tbody>
+                </table>
+            </div>
+
+            <!-- عناصر التنقل بين الصفحات -->
+            <div class="pagination-controls d-flex justify-content-between align-items-center flex-wrap mt-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span id="items-info">عرض 0-0 من 0 رسائل</span>
+                </div>
+                <div class="d-flex justify-content-center align-items-center gap-2">
+                    <button id="prev-page" class="btn btn-link p-0">
+                        <i class="bi bi-chevron-right" style="color: gold;"></i>
+                    </button>
+                    <span class="fw-bold" id="current-page">1</span>
+                    <span class="text-muted">من <span id="total-pages">1</span> صفحات</span>
+                    <button id="next-page" class="btn btn-link p-0">
+                        <i class="bi bi-chevron-left text-muted"></i>
+                    </button>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- Js -->
+    <script src="js/all.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/messages.js"></script>
+</body>
+
+</html>

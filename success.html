@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تم الدفع بنجاح</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <style>
+        body {
+            background: #f6f8fa;
+            font-family: "Tajawal", sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .success-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+        }
+
+        .success-box h2 {
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        .success-box p {
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="success-box">
+        <h2>✅ تم الدفع بنجاح!</h2>
+        <p>جاري تفعيل اشتراكك...</p>
+    </div>
+
+    <script>
+        (async function () {
+            const plan = localStorage.getItem("selectedPlan");
+            const token = localStorage.getItem("authToken");
+            const user = JSON.parse(localStorage.getItem("user"));
+
+            if (!plan || !token || !user) {
+                alert("حدث خطأ في التحقق من عملية الدفع");
+                window.location.href = "joinus.html";
+                return;
+            }
+
+            const startDate = new Date().toISOString().split("T")[0];
+            let endDate = new Date();
+
+            if (plan === "advanced") {
+                endDate.setMonth(endDate.getMonth() + 3);
+            } else {
+                endDate.setFullYear(endDate.getFullYear() + 1);
+            }
+
+            const subscriptionData = {
+                plan: plan,
+                start_date: startDate,
+                end_date: endDate.toISOString().split("T")[0],
+                auto_renew: false,
+                status: "active",
+            };
+
+            try {
+                const response = await fetch("https://shagertk.kyani-web.com/api/subscriptions", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`,
+                    },
+                    body: JSON.stringify(subscriptionData),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    document.querySelector(".success-box p").textContent =
+                        "تم تفعيل اشتراكك في خطة " + plan + " بنجاح 🎉";
+                    localStorage.removeItem("selectedPlan");
+
+                    // تحديث الدور في التخزين المحلي
+                    if (["advanced", "custom", "featured"].includes(plan)) {
+                        const updatedUser = { ...user, role: "tree_creator" };
+                        localStorage.setItem("user", JSON.stringify(updatedUser));
+                    }
+                } else {
+                    document.querySelector(".success-box h2").textContent = "❌ فشل تفعيل الاشتراك";
+                    document.querySelector(".success-box p").textContent =
+                        data.message || "حدث خطأ غير متوقع.";
+                }
+            } catch (error) {
+                console.error("خطأ في تفعيل الاشتراك:", error);
+                document.querySelector(".success-box p").textContent =
+                    "حدث خطأ أثناء تفعيل الاشتراك، برجاء التواصل مع الدعم.";
+            }
+        })();
+    </script>
+</body>
+
+</html>
