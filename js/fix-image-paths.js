@@ -25,7 +25,7 @@ function getCorrectImageUrl(imagePath) {
     return imagePath;
   }
   
-  return `https://shagertk.profneer.com/storage/${imagePath}`;
+  return `http://127.0.0.1:8001/storage/${imagePath}`;
 }
 
 console.log('✅ تم تحميل دوال إصلاح مسارات الصور');

@@ -11,7 +11,7 @@ document.querySelector("form").addEventListener("submit", async function (e) {
 
   try {
     const response = await fetch(
-      "https://shagertk.profneer.com/api/password/request-reset",
+      "https://shajara.tech/shagertk_project/public/api/password/request-reset",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },

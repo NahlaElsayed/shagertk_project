@@ -15,7 +15,7 @@ function getCorrectImageUrl(imagePath) {
   }
   
   // مسار نسبي، أضف Laravel server
-  return `https://shagertk.profneer.com/storage/${imagePath}`;
+  return `http://127.0.0.1:8001/storage/${imagePath}`;
 }
 
 function checkAuth() {
@@ -39,7 +39,7 @@ async function fetchCoupons() {
   `;
 
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/coupons", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/coupons", {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("authToken")}`,
       },
@@ -155,7 +155,7 @@ function renderCoupons(coupons) {
         <div class="coupon-logo">
           <img src="${
             coupon.logo
-              ? "https://shagertk.profneer.com/storage/" + coupon.logo
+              ? "http://127.0.0.1:8001/storage/" + coupon.logo
               : "images/Rectangle (1).png"
           }"
                alt="شعار الكوبون" onerror="this.src='images/Rectangle (1).png'">
@@ -205,7 +205,7 @@ function deleteCoupon(couponId) {
 async function deleteCouponFromServer(couponId) {
   try {
     const response = await fetch(
-      `https://shagertk.profneer.com/api/admin/coupons/${couponId}`,
+      `https://shajara.tech/shagertk_project/public/api/admin/coupons/${couponId}`,
       {
         method: "DELETE",
         headers: {
@@ -307,7 +307,7 @@ document
     const formData = new FormData(this);
 
     try {
-      const response = await fetch("https://shagertk.profneer.com/api/admin/coupons", {
+      const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/coupons", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${localStorage.getItem("authToken")}`,
@@ -349,7 +349,7 @@ async function fetchPromotions() {
   `;
   
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/promotions", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/promotions", {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("authToken")}`,
       },
@@ -507,7 +507,7 @@ function deletePromotion(promoId) {
 // دالة حذف العرض من السيرفر
 async function deletePromotionFromServer(promoId) {
   try {
-    const response = await fetch(`https://shagertk.profneer.com/api/admin/promotions/${promoId}`, {
+    const response = await fetch(`https://shajara.tech/shagertk_project/public/api/admin/promotions/${promoId}`, {
       method: 'DELETE',
       headers: {
         'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
@@ -537,7 +537,7 @@ document
 
     try {
       const response = await fetch(
-        "https://shagertk.profneer.com/api/admin/promotions",
+        "https://shajara.tech/shagertk_project/public/api/admin/promotions",
         {
           method: "POST",
           headers: {
@@ -574,7 +574,7 @@ let currentSearch = "";
 async function fetchTransactions(page = 1, search = "") {
   try {
     currentSearch = search;
-    const url = new URL("https://shagertk.profneer.com/api/admin/transactions");
+    const url = new URL("https://shajara.tech/shagertk_project/public/api/admin/transactions");
     url.searchParams.append("page", page);
     if (search) url.searchParams.append("search", search);
 
@@ -681,7 +681,7 @@ document.getElementById("searchInput").addEventListener("keydown", (e) => {
 
 async function loadSettings() {
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/settings", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/settings", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -743,7 +743,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

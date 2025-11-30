@@ -39,7 +39,7 @@ document
     }
 
     try {
-      const response = await fetch("https://shagertk.profneer.com/api/register", {
+      const response = await fetch("https://shajara.tech/shagertk_project/public/api/register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -93,5 +93,5 @@ inputs.forEach((input) => {
 document
   .getElementById("googleLoginBtn")
   .addEventListener("click", function () {
-    window.location.href = "https://shagertk.profneer.com/api/auth/google/redirect";
+    window.location.href = "https://shajara.tech/shagertk_project/public/api/auth/google/redirect";
   });

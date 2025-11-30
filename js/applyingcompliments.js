@@ -23,7 +23,7 @@ document
 
     try {
       const response = await fetch(
-        "https://shagertk.profneer.com/api/tree_creator/complaints",
+        "https://shajara.tech/shagertk_project/public/api/tree_creator/complaints",
         {
           method: "POST",
           headers: {
@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -139,7 +139,7 @@ document
 
     try {
       const response = await fetch(
-        `https://shagertk.profneer.com/api/tree_creator/delete-account/${user.id}`,
+        `https://shajara.tech/shagertk_project/public/api/tree_creator/delete-account/${user.id}`,
         {
           method: "DELETE",
           headers: {
@@ -176,7 +176,7 @@ deleteBtn.addEventListener("click", async function () {
 
   try {
     const res = await axios.delete(
-      `https://shagertk.profneer.com/api/user-profiles/${userId}`,
+      `https://shajara.tech/shagertk_project/public/api/user-profiles/${userId}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -225,7 +225,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const response = await fetch(
-          `https://shagertk.profneer.com/api/user-profiles/${userId}`,
+          `https://shajara.tech/shagertk_project/public/api/user-profiles/${userId}`,
           {
             method: "DELETE",
             headers: {

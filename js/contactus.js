@@ -37,7 +37,7 @@ async function updateHeaderProfileImage() {
   try {
     if (user && token) {
       const response = await fetch(
-        `https://shagertk.profneer.com/api/user-profiles/${user.id}`,
+        `https://shajara.tech/shagertk_project/public/api/user-profiles/${user.id}`,
         {
           method: "GET",
           headers: {
@@ -53,7 +53,7 @@ async function updateHeaderProfileImage() {
       const userData = data.profile ?? data.user ?? data;
 
       if (userData.profile_picture) {
-        headerImg.src = `https://shagertk.profneer.com/storage/${userData.profile_picture}`;
+        headerImg.src = `http://127.0.0.1:8001/storage/${userData.profile_picture}`;
       } else {
         headerImg.src = "../images/image (25).png"; // صورة افتراضية
       }
@@ -75,7 +75,7 @@ async function updateFooterSettings() {
   if (!token) return; // إذا لم يكن هناك توكن، نتوقف
 
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/settings", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/settings", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -129,7 +129,7 @@ document
       submitBtn.textContent = "جاري الإرسال...";
       submitBtn.disabled = true;
 
-      const res = await fetch("https://shagertk.profneer.com/api/contact", {
+      const res = await fetch("https://shajara.tech/shagertk_project/public/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

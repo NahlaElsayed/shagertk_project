@@ -17,7 +17,7 @@ function getNewsIdFromURL() {
 
 async function fetchNewsDetails(newsId) {
   try {
-    const response = await fetch(`https://shagertk.profneer.com/api/news/${newsId}`, {
+    const response = await fetch(`https://shajara.tech/shagertk_project/public/api/news/${newsId}`, {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -34,10 +34,10 @@ async function fetchNewsDetails(newsId) {
     if (data.image) {
       document.querySelector(
         "#newsImage"
-      ).src = `https://shagertk.profneer.com/storage/${data.image}`;
+      ).src = `http://127.0.0.1:8001/storage/${data.image}`;
     } else {
       document.querySelector("#newsImage").src =
-        "https://shagertk.profneer.com/storage/default_images/default.jpg";
+        "http://127.0.0.1:8001/storage/default_images/default.jpg";
     }
 
     document.querySelector("#newsDescription").textContent =
@@ -61,7 +61,7 @@ async function fetchLatestNews() {
   const token = localStorage.getItem("authToken");
 
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/news", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/news", {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -184,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

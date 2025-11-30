@@ -38,7 +38,7 @@ async function loadComplaints(page = 1, status = "all") {
     console.log("تحميل الشكاوى للمستخدم:", userId);
 
     const response = await fetch(
-      `https://shagertk.profneer.com/api/view-all/${userId}?page=${page}&status=${status}`,
+      `https://shajara.tech/shagertk_project/public/api/view-all/${userId}?page=${page}&status=${status}`,
       {
         method: "GET",
         headers: {
@@ -171,7 +171,7 @@ async function loadRepliesForComplaints() {
   for (let complaint of complaints) {
     try {
       const replyResponse = await fetch(
-        `https://shagertk.profneer.com/api/show-replay/${complaint.id}`,
+        `https://shajara.tech/shagertk_project/public/api/show-replay/${complaint.id}`,
         {
           method: "GET",
           headers: {
@@ -680,7 +680,7 @@ async function viewComplaintDetails(complaintId) {
   try {
     // جلب تفاصيل الشكوى من الخادم
     const response = await fetch(
-      `https://shagertk.profneer.com/api/show-replay/${complaintId}`,
+      `https://shajara.tech/shagertk_project/public/api/show-replay/${complaintId}`,
       {
         method: "GET",
         headers: {
@@ -702,7 +702,7 @@ async function viewComplaintDetails(complaintId) {
     let adminReply = null;
     try {
       const replyResponse = await fetch(
-        `https://shagertk.profneer.com/api/show-replay/${complaintId}`,
+        `https://shajara.tech/shagertk_project/public/api/show-replay/${complaintId}`,
         {
           method: "GET",
           headers: {
@@ -925,7 +925,7 @@ async function testRepliesAPI() {
 
     try {
       const response = await fetch(
-        `https://shagertk.profneer.com/api/show-replay/${complaint.id}`,
+        `https://shajara.tech/shagertk_project/public/api/show-replay/${complaint.id}`,
         {
           method: "GET",
           headers: {
@@ -975,7 +975,7 @@ async function testComplaintsAPIs() {
     // اختبار جلب الشكاوى
     console.log("📋 اختبار جلب الشكاوى...");
     const complaintsResponse = await fetch(
-      `https://shagertk.profneer.com/api/view/${messageId}`,
+      `https://shajara.tech/shagertk_project/public/api/view/${messageId}`,
       {
         method: "GET",
         headers: {
@@ -997,7 +997,7 @@ async function testComplaintsAPIs() {
 
         console.log(`📄 اختبار عرض تفاصيل الشكوى ${firstComplaintId}...`);
         const viewResponse = await fetch(
-          `https://shagertk.profneer.com/api/view/${firstComplaintId}`,
+          `https://shajara.tech/shagertk_project/public/api/view/${firstComplaintId}`,
           {
             method: "GET",
             headers: {
@@ -1016,7 +1016,7 @@ async function testComplaintsAPIs() {
         // اختبار جلب رد الإدارة
         console.log(`💬 اختبار جلب رد الإدارة للشكوى ${firstComplaintId}...`);
         const replyResponse = await fetch(
-          `https://shagertk.profneer.com/api/show-replay/${firstComplaintId}`,
+          `https://shajara.tech/shagertk_project/public/api/show-replay/${firstComplaintId}`,
           {
             method: "GET",
             headers: {
@@ -1072,7 +1072,7 @@ document
 
     try {
       const response = await fetch(
-        "https://shagertk.profneer.com/api/tree_creator/complaints",
+        "https://shajara.tech/shagertk_project/public/api/tree_creator/complaints",
         {
           method: "POST",
           headers: {
@@ -1201,7 +1201,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -1232,7 +1232,7 @@ document
 
     try {
       const response = await fetch(
-        `https://shagertk.profneer.com/api/tree_creator/delete-account/${user.id}`,
+        `https://shajara.tech/shagertk_project/public/api/tree_creator/delete-account/${user.id}`,
         {
           method: "DELETE",
           headers: {
@@ -1269,7 +1269,7 @@ deleteBtn.addEventListener("click", async function () {
 
   try {
     const res = await axios.delete(
-      `https://shagertk.profneer.com/api/user-profiles/${userId}`,
+      `https://shajara.tech/shagertk_project/public/api/user-profiles/${userId}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -1318,7 +1318,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const response = await fetch(
-          `https://shagertk.profneer.com/api/user-profiles/${userId}`,
+          `https://shajara.tech/shagertk_project/public/api/user-profiles/${userId}`,
           {
             method: "DELETE",
             headers: {

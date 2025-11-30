@@ -154,7 +154,7 @@ function addEventMarker(lat, lng, title, details) {
 async function loadOccasionDetails() {
   try {
     const response = await fetch(
-      `https://shagertk.profneer.com/api/tree_creator/occasion-details/${occasionId}`,
+      `https://shajara.tech/shagertk_project/public/api/tree_creator/occasion-details/${occasionId}`,
       {
         method: "GET",
         headers: {
@@ -322,7 +322,7 @@ document.querySelectorAll(".sidebar li").forEach((li) => {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

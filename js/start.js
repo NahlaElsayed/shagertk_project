@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -229,7 +229,7 @@ function goToFatherModal() {
     continueBtn.classList.add('btn-loading');
   }
 
-  fetch("https://shagertk.profneer.com/api/tree_creator/user-profiles", {
+  fetch("https://shajara.tech/shagertk_project/public/api/tree_creator/user-profiles", {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -415,7 +415,7 @@ const treeId = urlParams.get("template_id");
 async function loadTree() {
   try {
     const response = await fetch(
-      `https://shagertk.profneer.com/api/family-trees/${treeId}`,
+      `https://shajara.tech/shagertk_project/public/api/family-trees/${treeId}`,
       {
         headers: {
           Accept: "application/json",
@@ -502,7 +502,7 @@ const originalSaveTreeHandler = async function () {
 
     try {
       const response = await fetch(
-        "https://shagertk.profneer.com/api/tree_creator/family-trees",
+        "https://shajara.tech/shagertk_project/public/api/tree_creator/family-trees",
         {
           method: "POST",
           headers: {

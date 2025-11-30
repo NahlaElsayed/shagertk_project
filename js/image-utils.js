@@ -18,7 +18,7 @@ function getCorrectImageUrl(imagePath) {
   }
   
   // مسار نسبي، أضف Laravel server
-  return `https://shagertk.profneer.com/storage/${imagePath}`;
+  return `http://127.0.0.1:8001/storage/${imagePath}`;
 }
 
 // دالة لتحديث صورة عنصر HTML

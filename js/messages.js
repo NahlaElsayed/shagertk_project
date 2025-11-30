@@ -96,12 +96,12 @@ function getCorrectImageUrl(imagePath) {
   }
 
   // مسار نسبي، أضف Laravel server
-  return `https://shagertk.profneer.com/storage/${imagePath}`;
+  return `http://127.0.0.1:8001/storage/${imagePath}`;
 }
 
 async function loadSettings() {
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/settings", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/settings", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -144,7 +144,7 @@ function fetchMessages(page = 1, search = "") {
 
   showLoadingState();
 
-  const url = new URL("https://shagertk.profneer.com/api/admin/messages");
+  const url = new URL("https://shajara.tech/shagertk_project/public/api/admin/messages");
   url.searchParams.append("only_complaints", "1");
   url.searchParams.append("page", page);
 
@@ -228,7 +228,7 @@ function renderMessages(messages) {
           <div class="d-flex justify-content-center text-right g-4">
             <img src="${
               user.profile_picture
-                ? `https://shagertk.profneer.com/storage/${user.profile_picture}`
+                ? `http://127.0.0.1:8001/storage/${user.profile_picture}`
                 : "../images/tree 1.png"
             }" 
                  class="rounded-circle user-avatar-clickable" width="40" height="40"
@@ -303,7 +303,7 @@ function updatePagination(data) {
 function updateStatus(id, status) {
   if (!confirm("هل أنت متأكد من تغيير حالة هذه الرسالة؟")) return;
 
-  fetch(`https://shagertk.profneer.com/api/admin/messages/${id}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/admin/messages/${id}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -398,7 +398,7 @@ function setupUI() {
       if (!confirm("هل أنت متأكد من تسجيل الخروج؟")) return;
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("authToken")}`,

@@ -22,7 +22,7 @@ function checkAuth() {
 async function loadUsers() {
   try {
     const token = localStorage.getItem("authToken");
-    const res = await fetch("https://shagertk.profneer.com/api/admin/show_users", {
+    const res = await fetch("https://shajara.tech/shagertk_project/public/api/admin/show_users", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -46,7 +46,7 @@ async function fetchInvitations() {
       </td></tr>
     `;
 
-    let url = `https://shagertk.profneer.com/api/admin/invitations?page=${currentPage}`;
+    let url = `https://shajara.tech/shagertk_project/public/api/admin/invitations?page=${currentPage}`;
     if (searchKeyword) url += `&name=${encodeURIComponent(searchKeyword)}`;
 
     const response = await fetch(url, {
@@ -172,7 +172,7 @@ async function deleteInvitation(id) {
 
   try {
     const res = await fetch(
-      `https://shagertk.profneer.com/api/admin/invitations/${id}`,
+      `https://shajara.tech/shagertk_project/public/api/admin/invitations/${id}`,
       {
         method: "DELETE",
         headers: {
@@ -192,7 +192,7 @@ async function deleteInvitation(id) {
 async function updateStatus(id, newStatus) {
   try {
     const res = await fetch(
-      `https://shagertk.profneer.com/api/admin/invitations/${id}/status`,
+      `https://shajara.tech/shagertk_project/public/api/admin/invitations/${id}/status`,
       {
         method: "PUT",
         headers: {
@@ -275,7 +275,7 @@ function setupInviteForm() {
       e.preventDefault();
       const formData = Object.fromEntries(new FormData(e.target).entries());
       try {
-        const res = await fetch("https://shagertk.profneer.com/api/admin/invitations", {
+        const res = await fetch("https://shajara.tech/shagertk_project/public/api/admin/invitations", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -313,12 +313,12 @@ function getCorrectImageUrl(imagePath) {
   }
 
   // مسار نسبي، أضف Laravel server
-  return `https://shagertk.profneer.com/storage/${imagePath}`;
+  return `http://127.0.0.1:8001/storage/${imagePath}`;
 }
 
 async function loadSettings() {
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/settings", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/settings", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -382,7 +382,7 @@ window.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

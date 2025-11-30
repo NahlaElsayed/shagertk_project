@@ -51,7 +51,7 @@ async function updateHeaderProfileImage() {
   try {
     if (user && token) {
       const response = await fetch(
-        `https://shagertk.profneer.com/api/user-profiles/${user.id}`,
+        `https://shajara.tech/shagertk_project/public/api/user-profiles/${user.id}`,
         {
           method: "GET",
           headers: {
@@ -67,7 +67,7 @@ async function updateHeaderProfileImage() {
       const userData = data.profile ?? data.user ?? data;
 
       headerImg.src = userData.profile_picture
-        ? `https://shagertk.profneer.com/storage/${userData.profile_picture}`
+        ? `http://127.0.0.1:8001/storage/${userData.profile_picture}`
         : "../images/image (25).png";
     } else {
       headerImg.src = "../images/image (25).png";
@@ -84,7 +84,7 @@ async function updateFooterSettings() {
   if (!token) return;
 
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/settings", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/settings", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -130,7 +130,7 @@ function createLoadingIndicator() {
 async function fetchNews(page = 1, search = "") {
   try {
     const response = await fetch(
-      `https://shagertk.profneer.com/api/news?page=${page}&search=${encodeURIComponent(
+      `https://shajara.tech/shagertk_project/public/api/news?page=${page}&search=${encodeURIComponent(
         search
       )}`,
       {
@@ -228,7 +228,7 @@ function addOccasionCard(data) {
  <div class="col-md-6 col-lg-4">
     <div class="card h-100 border-0 shadow-sm">
         <div class="flex-shrink-0">
-          <img src="https://shagertk.profneer.com/storage/${
+          <img src="http://127.0.0.1:8001/storage/${
             data.image ? data.image : "default_images/default.jpg"
           }" class="card-img-top" alt="News Image">
         </div>

@@ -32,12 +32,12 @@ function getCorrectImageUrl(imagePath) {
   }
 
   // مسار نسبي، أضف Laravel server
-  return `https://shagertk.profneer.com/storage/${imagePath}`;
+  return `http://127.0.0.1:8001/storage/${imagePath}`;
 }
 
 async function loadSettings() {
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/settings", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/settings", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -83,7 +83,7 @@ async function loadActivities(page = 1, search = "", filters = {}) {
     }
 
     const response = await fetch(
-      `https://shagertk.profneer.com/api/admin/activities?${params.toString()}`,
+      `https://shajara.tech/shagertk_project/public/api/admin/activities?${params.toString()}`,
       {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("authToken")}`,
@@ -421,7 +421,7 @@ function displayActivities(activities) {
   <div class="d-flex justify-content-center align-items-center gap-2">
     <img src="${
       activity.user?.profile_picture
-        ? "https://shagertk.profneer.com/storage/" + activity.user.profile_picture
+        ? "http://127.0.0.1:8001/storage/" + activity.user.profile_picture
         : "../images/tree%201.png"
     }" 
          alt="User" class="rounded-circle" width="40" height="40">
@@ -472,7 +472,7 @@ function confirmStatusChange(userId, status) {
 async function updateStatus(userId, status) {
   try {
     const response = await fetch(
-      `https://shagertk.profneer.com/api/admin/activities/${userId}`,
+      `https://shajara.tech/shagertk_project/public/api/admin/activities/${userId}`,
       {
         method: "PUT",
         headers: {
@@ -819,7 +819,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

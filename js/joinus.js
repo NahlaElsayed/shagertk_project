@@ -31,7 +31,7 @@ async function updateFooterSettings() {
   if (!token) return; // إذا لم يكن هناك توكن، نتوقف
 
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/settings", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/settings", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -125,7 +125,7 @@ async function updateHeaderProfileImage() {
   try {
     if (user && token) {
       const response = await fetch(
-        `https://shagertk.profneer.com/api/user-profiles/${user.id}`,
+        `https://shajara.tech/shagertk_project/public/api/user-profiles/${user.id}`,
         {
           method: "GET",
           headers: {
@@ -141,7 +141,7 @@ async function updateHeaderProfileImage() {
       const userData = data.profile ?? data.user ?? data;
 
       if (userData.profile_picture) {
-        headerImg.src = `https://shagertk.profneer.com/storage/${userData.profile_picture}`;
+        headerImg.src = `http://127.0.0.1:8001/storage/${userData.profile_picture}`;
       } else {
         headerImg.src = "../images/image (25).png"; // صورة افتراضية
       }
@@ -231,7 +231,7 @@ document
         headers.Authorization = `Bearer ${token}`;
       }
 
-      const response = await fetch("https://shagertk.profneer.com/api/activities", {
+      const response = await fetch("https://shajara.tech/shagertk_project/public/api/activities", {
         method: "POST",
         headers: headers,
         body: JSON.stringify(data),
@@ -355,7 +355,7 @@ document.addEventListener("DOMContentLoaded", function () {
           try {
             // إرسال الاشتراك فقط بعد نجاح الدفع
             const response = await fetch(
-              "https://shagertk.profneer.com/api/subscriptions",
+              "https://shajara.tech/shagertk_project/public/api/subscriptions",
               {
                 method: "POST",
                 headers: {

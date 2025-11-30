@@ -38,7 +38,7 @@ function getCorrectImageUrl(imagePath) {
   }
 
   // مسار نسبي، أضف Laravel server
-  return `https://shagertk.profneer.com/storage/${imagePath}`;
+  return `http://127.0.0.1:8001/storage/${imagePath}`;
 }
 
 function initializeMessageProfile() {
@@ -220,7 +220,7 @@ async function loadUserProfile() {
   try {
     const token = localStorage.getItem("authToken");
     const response = await fetch(
-      `https://shagertk.profneer.com/api/view/${messageId}`,
+      `https://shajara.tech/shagertk_project/public/api/view/${messageId}`,
       {
         method: "GET",
         headers: {
@@ -364,7 +364,7 @@ function updateProfileDisplay(data) {
   // تحديث صورة المستخدم
   if (avatarElement) {
     if (user.profile_picture) {
-      avatarElement.innerHTML = `<img src="https://shagertk.profneer.com/storage/${user.profile_picture}" alt="صورة المستخدم" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=/"bi bi-person-circle/" style=/"font-size: 80px; color: #d0d0d0;"></i>`;
+      avatarElement.innerHTML = `<img src="http://127.0.0.1:8001/storage/${user.profile_picture}" alt="صورة المستخدم" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=/"bi bi-person-circle/" style=/"font-size: 80px; color: #d0d0d0;"></i>`;
     } else {
       avatarElement.innerHTML =
         '<i class="bi bi-person-circle" style="font-size: 80px; color: #d0d0d0;"></i>';
@@ -611,7 +611,7 @@ async function handleReplySubmission(event) {
   try {
     const token = localStorage.getItem("authToken");
     const response = await fetch(
-      `https://shagertk.profneer.com/api/admin/replay/${messageId}`,
+      `https://shajara.tech/shagertk_project/public/api/admin/replay/${messageId}`,
       {
         method: "POST",
         headers: {
@@ -859,7 +859,7 @@ document.head.appendChild(styleSheet);
 
 async function loadSettings() {
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/settings", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/settings", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -921,7 +921,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

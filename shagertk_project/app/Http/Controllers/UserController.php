@@ -193,9 +193,8 @@ class UserController extends Controller
                 $q->where('name', 'LIKE', "%{$search}%")
                     ->orWhere('email', 'LIKE', "%{$search}%")
                     ->orWhere('phone', 'LIKE', "%{$search}%")
-
-                    ->orWhereHas('family', function ($q2) use ($search) {
-                        $q2->where('name', 'LIKE', "%{$search}%");
+                    ->orWhereHas('familyTrees', function ($q2) use ($search) {
+                        $q2->where('tree_name', 'LIKE', "%{$search}%");
                     });
             });
         }

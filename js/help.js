@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       try {
         const response = await fetch(
-          "https://shagertk.profneer.com/api/logout",
+          "https://shajara.tech/shagertk_project/public/api/logout",
           {
             method: "POST",
             headers: {
@@ -68,7 +68,7 @@ deleteBtn.addEventListener("click", async function () {
 
   try {
     const res = await axios.delete(
-      `https://shagertk.profneer.com/api/user-profiles/${userId}`,
+      `https://shajara.tech/shagertk_project/public/api/user-profiles/${userId}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const response = await fetch(
-          `https://shagertk.profneer.com/api/user-profiles/${userId}`,
+          `https://shajara.tech/shagertk_project/public/api/user-profiles/${userId}`,
           {
             method: "DELETE",
             headers: {

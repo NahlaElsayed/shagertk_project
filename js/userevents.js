@@ -52,7 +52,7 @@ async function loadOccasions() {
   showLoading();
 
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/occasions", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/occasions", {
       headers: {
         Accept: "application/json",
         Authorization: `Bearer ${token}`,
@@ -165,7 +165,7 @@ document
 
     try {
       const response = await fetch(
-        "https://shagertk.profneer.com/api/tree_creator/occasions",
+        "https://shajara.tech/shagertk_project/public/api/tree_creator/occasions",
         {
           method: "POST",
           headers: {
@@ -199,7 +199,7 @@ async function loadPastEvents() {
 
   try {
     const response = await fetch(
-      "https://shagertk.profneer.com/api/tree_creator/tree-creator-events/past",
+      "https://shajara.tech/shagertk_project/public/api/tree_creator/tree-creator-events/past",
       {
         method: "GET",
         headers: {
@@ -445,7 +445,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

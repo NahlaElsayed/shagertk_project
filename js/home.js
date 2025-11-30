@@ -82,7 +82,7 @@ function formatDate(dateString) {
 
 async function loadOccasions() {
   try {
-    const res = await fetch("https://shagertk.profneer.com/api/occasions", {
+    const res = await fetch("https://shajara.tech/shagertk_project/public/api/occasions", {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -111,7 +111,7 @@ async function loadOccasions() {
           <div class="photo-card my-3">
             <img src="${
               o.cover_image
-                ? "https://shagertk.profneer.com/storage/" + o.cover_image
+                ? "http://127.0.0.1:8001/storage/" + o.cover_image
                 : "images/Frame 1410126302.png"
             }" class="img-fluid">
             <div class="body">
@@ -251,7 +251,7 @@ async function loadNews() {
       return;
     }
 
-    const res = await fetch("https://shagertk.profneer.com/api/news_show", {
+    const res = await fetch("https://shajara.tech/shagertk_project/public/api/news_show", {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -318,7 +318,7 @@ function displayDynamicHomeNews(news) {
           <div class="photo-card my-3">
             <img src="${
               news[i].image
-                ? "https://shagertk.profneer.com/storage/" + news[i].image
+                ? "http://127.0.0.1:8001/storage/" + news[i].image
                 : "images/Frame 38.png"
             }" alt="" class="img-fluid">
             <div class="body">
@@ -769,7 +769,7 @@ function loadStaticMarkers() {
 // دالة تحميل البيانات الديناميكية من الباك إند
 async function loadMapEvents() {
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/family-map", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/family-map", {
       headers: {
         Accept: "application/json",
         Authorization: `Bearer ${token}`,
@@ -892,7 +892,7 @@ document
       submitBtn.textContent = "جاري الإرسال...";
       submitBtn.disabled = true;
 
-      const res = await fetch("https://shagertk.profneer.com/api/contact", {
+      const res = await fetch("https://shajara.tech/shagertk_project/public/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -933,7 +933,7 @@ async function updateFooterSettings() {
   if (!token) return; // إذا لم يكن هناك توكن، نتوقف
 
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/settings", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/settings", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -976,7 +976,7 @@ async function updateHeaderProfileImage() {
   try {
     if (user && token) {
       const response = await fetch(
-        `https://shagertk.profneer.com/api/user-profiles/${user.id}`,
+        `https://shajara.tech/shagertk_project/public/api/user-profiles/${user.id}`,
         {
           method: "GET",
           headers: {
@@ -992,7 +992,7 @@ async function updateHeaderProfileImage() {
       const userData = data.profile ?? data.user ?? data;
 
       if (userData.profile_picture) {
-        headerImg.src = `https://shagertk.profneer.com/storage/${userData.profile_picture}`;
+        headerImg.src = `http://127.0.0.1:8001/storage/${userData.profile_picture}`;
       } else {
         headerImg.src = "../images/image (25).png"; // صورة افتراضية
       }

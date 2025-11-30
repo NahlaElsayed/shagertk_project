@@ -40,7 +40,7 @@ document
     const password = document.getElementById("password").value;
 
     try {
-      const response = await fetch("https://shagertk.profneer.com/api/login", {
+      const response = await fetch("https://shajara.tech/shagertk_project/public/api/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -3,7 +3,7 @@ let users = [];
 async function fetchSubscriberCount() {
   try {
     const response = await fetch(
-      "https://shagertk.profneer.com/api/admin/subscriptions/count",
+      "https://shajara.tech/shagertk_project/public/api/admin/subscriptions/count",
       {
         method: "GET",
         headers: {
@@ -22,7 +22,7 @@ async function fetchSubscriberCount() {
 
 async function loadVisitorsChart() {
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/visitors", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/visitors", {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -74,7 +74,7 @@ async function loadVisitorsChart() {
 async function loadCountryPieChart() {
   try {
     const response = await fetch(
-      "https://shagertk.profneer.com/api/admin/visitors/country",
+      "https://shajara.tech/shagertk_project/public/api/admin/visitors/country",
       {
         method: "GET",
         headers: {
@@ -166,7 +166,7 @@ async function loadCountryPieChart() {
 
 async function fetchPlanCount() {
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/count", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/count", {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -183,7 +183,7 @@ async function fetchPlanCount() {
 async function fetchRevenueData() {
   try {
     const response = await fetch(
-      "https://shagertk.profneer.com/api/admin/subscriptions/revenue",
+      "https://shajara.tech/shagertk_project/public/api/admin/subscriptions/revenue",
       {
         method: "GET",
         headers: {
@@ -218,7 +218,7 @@ async function fetchRevenueData() {
 async function fetchNewUsersCount() {
   try {
     const response = await fetch(
-      "https://shagertk.profneer.com/api/admin/users/new/last-7-days",
+      "https://shajara.tech/shagertk_project/public/api/admin/users/new/last-7-days",
       {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("authToken")}`,
@@ -239,7 +239,7 @@ async function fetchNewUsersCount() {
   }
 }
 
-fetch("https://shagertk.profneer.com/api/admin/subscriptions/monthly-revenue", {
+fetch("https://shajara.tech/shagertk_project/public/api/admin/subscriptions/monthly-revenue", {
   method: "GET",
   headers: {
     Accept: "application/json",
@@ -320,7 +320,7 @@ let enrollmentsChartInstance = null;
 function fetchEnrollmentData() {
   const type = document.getElementById("filterType").value;
 
-  fetch(`https://shagertk.profneer.com/api/admin/enrollments?filter=${type}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/admin/enrollments?filter=${type}`, {
     headers: {
       Accept: "application/json",
       Authorization: `Bearer ${localStorage.getItem("authToken")}`,
@@ -408,7 +408,7 @@ function drawEnrollmentsChart(labels, values) {
 // export data
 function exportAnalytics() {
   const token = localStorage.getItem("authToken");
-  fetch("https://shagertk.profneer.com/api/admin/analytics/export", {
+  fetch("https://shajara.tech/shagertk_project/public/api/admin/analytics/export", {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -486,7 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

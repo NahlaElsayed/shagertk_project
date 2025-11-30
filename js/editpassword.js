@@ -29,7 +29,7 @@ form.addEventListener("submit", function (e) {
   };
 
   axios
-    .post("https://shagertk.profneer.com/api/change-password", data, {
+    .post("https://shajara.tech/shagertk_project/public/api/change-password", data, {
       headers: {
         Accept: "application/json",
         Authorization: `Bearer ${token}`,
@@ -75,7 +75,7 @@ if (deleteBtn) {
     try {
       console.log("إرسال طلب حذف الحساب...");
       const res = await axios.delete(
-        `https://shagertk.profneer.com/api/user-profiles/${userId}`,
+        `https://shajara.tech/shagertk_project/public/api/user-profiles/${userId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -128,7 +128,7 @@ async function updateHeaderProfileImage() {
   try {
     if (user && token) {
       const response = await fetch(
-        `https://shagertk.profneer.com/api/user-profiles/${user.id}`,
+        `https://shajara.tech/shagertk_project/public/api/user-profiles/${user.id}`,
         {
           method: "GET",
           headers: {
@@ -144,7 +144,7 @@ async function updateHeaderProfileImage() {
       const userData = data.profile ?? data.user ?? data;
 
       if (userData.profile_picture) {
-        headerImg.src = `https://shagertk.profneer.com/storage/${userData.profile_picture}`;
+        headerImg.src = `http://127.0.0.1:8001/storage/${userData.profile_picture}`;
       } else {
         headerImg.src = "images/images (25).png"; // صورة افتراضية
       }

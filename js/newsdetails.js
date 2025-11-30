@@ -22,7 +22,7 @@ async function updateHeaderProfileImage() {
   try {
     if (user && token) {
       const response = await fetch(
-        `https://shagertk.profneer.com/api/user-profiles/${user.id}`,
+        `https://shajara.tech/shagertk_project/public/api/user-profiles/${user.id}`,
         {
           method: "GET",
           headers: {
@@ -38,7 +38,7 @@ async function updateHeaderProfileImage() {
       const userData = data.profile ?? data.user ?? data;
 
       if (userData.profile_picture) {
-        headerImg.src = `https://shagertk.profneer.com/storage/${userData.profile_picture}`;
+        headerImg.src = `http://127.0.0.1:8001/storage/${userData.profile_picture}`;
      } else {
         headerImg.src = "../images/image (25).png"; // صورة افتراضية
       }
@@ -61,7 +61,7 @@ async function updateFooterSettings() {
 
   try {
     const response = await fetch(
-      "https://shagertk.profneer.com/api/settings",
+      "https://shajara.tech/shagertk_project/public/api/settings",
       {
         method: "GET",
         headers: { Authorization: `Bearer ${token}` },
@@ -121,7 +121,7 @@ function getNewsIdFromURL() {
 async function fetchNewsDetails(newsId) {
   try {
     const response = await fetch(
-      `https://shagertk.profneer.com/api/news/${newsId}`,
+      `https://shajara.tech/shagertk_project/public/api/news/${newsId}`,
       {
         method: "GET",
         headers: {
@@ -141,7 +141,7 @@ async function fetchNewsDetails(newsId) {
     // تحديث صورة الخبر
     const newsImage = document.querySelector("#newsImage");
     if (data.image) {
-      newsImage.src = `https://shagertk.profneer.com/storage/${data.image}`;
+      newsImage.src = `http://127.0.0.1:8001/storage/${data.image}`;
       newsImage.alt = data.title || "صورة الخبر";
     } else {
       newsImage.src = "images/Frame 38.png";
@@ -312,7 +312,7 @@ async function fetchLatestNews() {
 
   try {
     const response = await fetch(
-      "https://shagertk.profneer.com/api/news",
+      "https://shajara.tech/shagertk_project/public/api/news",
       {
         method: "GET",
         headers: {
@@ -359,7 +359,7 @@ async function fetchLatestNews() {
       newsCard.innerHTML = `
         <img src="${
           newsItem.image
-            ? `https://shagertk.profneer.com/storage/${newsItem.image}`
+            ? `http://127.0.0.1:8001/storage/${newsItem.image}`
             : "images/Frame 38.png"
         }" alt="صورة الخبر" class="img-fluid" style="height: 200px; object-fit: cover;">
         <div class="body">
@@ -444,7 +444,7 @@ async function loadFooterData() {
 
   try {
     const response = await fetch(
-      "https://shagertk.profneer.com/api/settings",
+      "https://shajara.tech/shagertk_project/public/api/settings",
       {
         method: "GET",
         headers: { Authorization: `Bearer ${token}` },

@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const response = await fetch(
-          `https://shagertk.profneer.com/api/user-profiles/${userId}`,
+          `https://shajara.tech/shagertk_project/public/api/user-profiles/${userId}`,
           {
             method: "DELETE",
             headers: {
@@ -168,7 +168,7 @@ let currentSearch = "";
 async function fetchTransactions(page = 1, search = "") {
   try {
     currentSearch = search;
-    const url = new URL("https://shagertk.profneer.com/api/viewPayments");
+    const url = new URL("https://shajara.tech/shagertk_project/public/api/viewPayments");
     url.searchParams.append("page", page);
     if (search) url.searchParams.append("search", search);
 
@@ -233,7 +233,7 @@ function renderTransactions(transactions) {
         <div class="d-flex align-items-center gap-2">
           <img src="${
             user.profile_picture
-              ? "https://shagertk.profneer.com/storage/" + user.profile_picture
+              ? "http://127.0.0.1:8001/storage/" + user.profile_picture
               : "../images/tree%201.png"
           }" alt="Avatar" width="40" height="40" class="rounded-circle">
           <div>
@@ -333,7 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -1080,7 +1080,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       try {
         const response = await fetch(
-          "https://shagertk.profneer.com/api/tree_creator/payments/cards",
+          "https://shajara.tech/shagertk_project/public/api/tree_creator/payments/cards",
           {
             method: "POST",
             headers: {

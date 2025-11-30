@@ -16,7 +16,7 @@ function getCorrectImageUrl(imagePath) {
   }
   
   // مسار نسبي، أضف Laravel server
-  return `https://shagertk.profneer.com/storage/${imagePath}`;
+  return `http://127.0.0.1:8001/storage/${imagePath}`;
 }
 // ✅ التحقق من صلاحية الدخول
 function checkAuth() {
@@ -28,7 +28,7 @@ function checkAuth() {
 // تحميل الإعدادات
 async function loadSettings() {
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/settings", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/settings", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -75,7 +75,7 @@ async function loadSettings() {
 async function saveSettings(formData) {
   try {
     const response = await fetch(
-      "https://shagertk.profneer.com/api/admin/settings/update",
+      "https://shajara.tech/shagertk_project/public/api/admin/settings/update",
       {
         method: "POST",
         headers: {
@@ -249,7 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

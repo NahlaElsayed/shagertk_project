@@ -75,7 +75,7 @@ function initMap() {
 // جلب المناسبات مع الإحداثيات
 async function loadMapEvents() {
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/family-map", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/family-map", {
       headers: {
         Accept: "application/json",
         Authorization: `Bearer ${token}`,
@@ -278,7 +278,7 @@ async function addNewLocation() {
   try {
     // إرسال البيانات إلى الخادم
     const response = await fetch(
-      "https://shagertk.profneer.com/api/tree_creator/occasions",
+      "https://shajara.tech/shagertk_project/public/api/tree_creator/occasions",
       {
         method: "POST",
         headers: {
@@ -503,7 +503,7 @@ function setupLogoutFunctionality() {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

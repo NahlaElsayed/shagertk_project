@@ -46,7 +46,7 @@ async function fetchNews(page = 1, search = "") {
 
   try {
     const response = await fetch(
-      `https://shagertk.profneer.com/api/news?page=${page}&search=${encodeURIComponent(
+      `https://shajara.tech/shagertk_project/public/api/news?page=${page}&search=${encodeURIComponent(
         search
       )}`,
       {
@@ -150,7 +150,7 @@ function addOccasionCard(data) {
         <div class="col-md-6 mb-5">
             <div class="d-flex bg-white rounded-5 shadow overflow-hidden" style="border-radius: 24px;">
                 <div class="flex-shrink-0">
-                    <img src="https://shagertk.profneer.com/storage/${
+                    <img src="http://127.0.0.1:8001/storage/${
                       data.image ? data.image : "default_images/default.jpg"
                     }" class="img-fluid h-100" alt="News Image"  style="width: 150px; object-fit: cover;">
                 </div>
@@ -207,7 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       try {
         const response = await fetch(
-          "https://shagertk.profneer.com/api/tree_creator/news",
+          "https://shajara.tech/shagertk_project/public/api/tree_creator/news",
           {
             method: "POST",
             headers: {
@@ -294,7 +294,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

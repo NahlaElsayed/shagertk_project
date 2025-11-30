@@ -13,7 +13,7 @@ function checkAuth() {
 async function fetchSubscriberCount() {
   try {
     const response = await fetch(
-      "https://shagertk.profneer.com/api/admin/subscriptions/count",
+      "https://shajara.tech/shagertk_project/public/api/admin/subscriptions/count",
       {
         method: "GET",
         headers: {
@@ -32,7 +32,7 @@ async function fetchSubscriberCount() {
 
 async function fetchPlanCount() {
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/count", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/count", {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -61,12 +61,12 @@ function getCorrectImageUrl(imagePath) {
   }
 
   // مسار نسبي، أضف Laravel server
-  return `https://shagertk.profneer.com/storage/${imagePath}`;
+  return `http://127.0.0.1:8001/storage/${imagePath}`;
 }
 
 async function loadSettings() {
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/settings", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/settings", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -89,7 +89,7 @@ async function loadSettings() {
 async function fetchRevenueData() {
   try {
     const response = await fetch(
-      "https://shagertk.profneer.com/api/admin/subscriptions/revenue",
+      "https://shajara.tech/shagertk_project/public/api/admin/subscriptions/revenue",
       {
         method: "GET",
         headers: {
@@ -124,7 +124,7 @@ async function fetchRevenueData() {
 async function fetchNewUsersCount() {
   try {
     const response = await fetch(
-      "https://shagertk.profneer.com/api/admin/users/new/last-7-days",
+      "https://shajara.tech/shagertk_project/public/api/admin/users/new/last-7-days",
       {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("authToken")}`,
@@ -145,7 +145,7 @@ async function fetchNewUsersCount() {
   }
 }
 
-fetch("https://shagertk.profneer.com/api/admin/subscriptions/monthly-revenue", {
+fetch("https://shajara.tech/shagertk_project/public/api/admin/subscriptions/monthly-revenue", {
   method: "GET",
   headers: {
     Accept: "application/json",
@@ -226,7 +226,7 @@ let enrollmentsChartInstance = null;
 function fetchEnrollmentData() {
   const type = document.getElementById("filterType").value;
 
-  fetch(`https://shagertk.profneer.com/api/admin/enrollments?filter=${type}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/admin/enrollments?filter=${type}`, {
     headers: {
       Accept: "application/json",
       Authorization: `Bearer ${localStorage.getItem("authToken")}`,
@@ -319,7 +319,7 @@ let currentSearch = "";
 async function fetchTransactions(page = 1, search = "") {
   try {
     currentSearch = search;
-    const url = new URL("https://shagertk.profneer.com/api/admin/subscriptions");
+    const url = new URL("https://shajara.tech/shagertk_project/public/api/admin/subscriptions");
     url.searchParams.append("page", page);
     if (search) url.searchParams.append("search", search);
 
@@ -384,7 +384,7 @@ function renderTransactions(transactions) {
         <div class="d-flex align-items-center gap-2">
           <img src="${
             user.profile_picture
-              ? "https://shagertk.profneer.com/storage/" + user.profile_picture
+              ? "http://127.0.0.1:8001/storage/" + user.profile_picture
               : "../images/tree%201.png"
           }" alt="Avatar" width="40" height="40" class="rounded-circle">
           <div>
@@ -504,7 +504,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

@@ -37,7 +37,7 @@ async function updateHeaderProfileImage() {
   try {
     if (user && token) {
       const response = await fetch(
-        `https://shagertk.profneer.com/api/user-profiles/${user.id}`,
+        `https://shajara.tech/shagertk_project/public/api/user-profiles/${user.id}`,
         {
           method: "GET",
           headers: {
@@ -53,7 +53,7 @@ async function updateHeaderProfileImage() {
       const userData = data.profile ?? data.user ?? data;
 
       if (userData.profile_picture) {
-        headerImg.src = `https://shagertk.profneer.com/storage/${userData.profile_picture}`;
+        headerImg.src = `http://127.0.0.1:8001/storage/${userData.profile_picture}`;
       } else {
         headerImg.src = "../images/image (25).png"; // صورة افتراضية
       }
@@ -75,7 +75,7 @@ async function updateFooterSettings() {
   if (!token) return; // إذا لم يكن هناك توكن، نتوقف
 
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/settings", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/settings", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -166,7 +166,7 @@ async function loadFamilyDetails() {
 
   try {
     const response = await fetch(
-      `https://shagertk.profneer.com/api/families/${treeId}`,
+      `https://shajara.tech/shagertk_project/public/api/families/${treeId}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -199,7 +199,7 @@ async function loadFamilyDetails() {
     // تحديث صورة الغلاف
     const coverImg = document.querySelector("#cover_image");
     if (coverImg && tree.cover_image) {
-      coverImg.src = `https://shagertk.profneer.com/storage/${tree.cover_image}`;
+      coverImg.src = `http://127.0.0.1:8001/storage/${tree.cover_image}`;
     } else if (coverImg) {
       coverImg.src = "images/default_cover.jpg";
     }
@@ -207,7 +207,7 @@ async function loadFamilyDetails() {
     // تحديث شعار القبيلة
     const logoImg = document.getElementById("logo_image");
     if (logoImg && tree.logo_image) {
-      logoImg.src = `https://shagertk.profneer.com/storage/${tree.logo_image}`;
+      logoImg.src = `http://127.0.0.1:8001/storage/${tree.logo_image}`;
     } else if (logoImg) {
       logoImg.src = "images/default_logo.png";
     }
@@ -240,7 +240,7 @@ async function loadOccasions() {
   const loadingElement = document.getElementById("occasions-loading");
 
   try {
-    const res = await fetch(`https://shagertk.profneer.com/api/families/${treeId}`, {
+    const res = await fetch(`https://shajara.tech/shagertk_project/public/api/families/${treeId}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     const result = await res.json();
@@ -268,7 +268,7 @@ async function loadOccasions() {
         <div class="photo-card" style="animation-delay: ${index * 0.1}s">
           <img src="${
             o.cover_image
-              ? "https://shagertk.profneer.com/storage/" + o.cover_image
+              ? "http://127.0.0.1:8001/storage/" + o.cover_image
               : "images/Frame 1410126302.png"
           }" alt="${o.details}" loading="lazy">
           <div class="body">
@@ -306,7 +306,7 @@ async function fetchNews() {
 
   try {
     const response = await fetch(
-      `https://shagertk.profneer.com/api/families/${treeId}`,
+      `https://shajara.tech/shagertk_project/public/api/families/${treeId}`,
       {
         headers: { Authorization: `Bearer ${token}` },
       }
@@ -339,7 +339,7 @@ async function fetchNews() {
           <div class="news-image-modern">
             <img src="${
               news.image
-                ? "https://shagertk.profneer.com/storage/" + news.image
+                ? "http://127.0.0.1:8001/storage/" + news.image
                 : "images/default_images/default.jpg"
             }" alt="${news.title}" loading="lazy">
           </div>
@@ -549,7 +549,7 @@ function getQueryParam(name) {
 if (!treeId) {
   console.error("❌ لا يوجد id للشجرة في الرابط!");
 } else {
-  fetch(`https://shagertk.profneer.com/api/tree-nodes/${treeId}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/tree-nodes/${treeId}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
@@ -699,7 +699,7 @@ function getQueryParam(name) {
 if (!treeId) {
   console.error("❌ لا يوجد id للشجرة في الرابط!");
 } else {
-  fetch(`https://shagertk.profneer.com/api/tree-nodes/${treeId}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/tree-nodes/${treeId}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
@@ -821,7 +821,7 @@ function getQueryParam(name) {
 if (!treeId) {
   console.error("❌ لا يوجد id للشجرة في الرابط!");
 } else {
-  fetch(`https://shagertk.profneer.com/api/tree-nodes/${treeId}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/tree-nodes/${treeId}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
@@ -921,7 +921,7 @@ function getQueryParam(name) {
 if (!treeId) {
   console.error("❌ لا يوجد id للشجرة في الرابط!");
 } else {
-  fetch(`https://shagertk.profneer.com/api/tree-nodes/${treeId}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/tree-nodes/${treeId}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
@@ -1033,7 +1033,7 @@ function getQueryParam(name) {
 if (!treeId) {
   console.error("❌ لا يوجد id للشجرة في الرابط!");
 } else {
-  fetch(`https://shagertk.profneer.com/api/tree-nodes/${treeId}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/tree-nodes/${treeId}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
@@ -1133,7 +1133,7 @@ function getQueryParam(name) {
 if (!treeId) {
   console.error("❌ لا يوجد id للشجرة في الرابط!");
 } else {
-  fetch(`https://shagertk.profneer.com/api/tree-nodes/${treeId}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/tree-nodes/${treeId}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
@@ -1231,7 +1231,7 @@ function getQueryParam(name) {
 if (!treeId) {
   console.error("❌ لا يوجد id للشجرة في الرابط!");
 } else {
-  fetch(`https://shagertk.profneer.com/api/tree-nodes/${treeId}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/tree-nodes/${treeId}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
@@ -1343,7 +1343,7 @@ function getQueryParam(name) {
 if (!treeId) {
   console.error("❌ لا يوجد id للشجرة في الرابط!");
 } else {
-  fetch(`https://shagertk.profneer.com/api/tree-nodes/${treeId}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/tree-nodes/${treeId}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
@@ -1486,7 +1486,7 @@ function getQueryParam(name) {
 if (!treeId) {
   console.error("❌ لا يوجد id للشجرة في الرابط!");
 } else {
-  fetch(`https://shagertk.profneer.com/api/tree-nodes/${treeId}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/tree-nodes/${treeId}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
@@ -1603,7 +1603,7 @@ function getQueryParam(name) {
 if (!treeId) {
   console.error("❌ لا يوجد id للشجرة في الرابط!");
 } else {
-  fetch(`https://shagertk.profneer.com/api/tree-nodes/${treeId}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/tree-nodes/${treeId}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
@@ -1660,7 +1660,7 @@ async function loadTrees() {
 
   try {
     console.log("إرسال طلب لجلب الأشجار...");
-    const res = await fetch("https://shagertk.profneer.com/api/view-tree", {
+    const res = await fetch("https://shajara.tech/shagertk_project/public/api/view-tree", {
       headers: {
         Authorization: `Bearer ${token}`,
         Accept: "application/json",
@@ -1757,7 +1757,7 @@ async function handleJoinRequestSubmit(e) {
   };
 
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/trees", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/trees", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -1905,7 +1905,7 @@ document
     try {
       console.log("إرسال طلب المراسلة إلى الخادم...");
       const response = await fetch(
-        "https://shagertk.profneer.com/api/contact-creator",
+        "https://shajara.tech/shagertk_project/public/api/contact-creator",
         {
           method: "POST",
           headers: {
@@ -2651,7 +2651,7 @@ async function loadFamilyData() {
     console.log("🔄 بدء تحميل البيانات من API...");
     showLoadingIndicator();
 
-    const response = await fetch("https://shagertk.profneer.com/api/test-tree", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/test-tree", {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,

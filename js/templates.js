@@ -11,7 +11,7 @@ function checkAuth() {
 
 // جلب بيانات الشجرة مرة واحدة وتحديث الصور والنصوص
 function loadTreeData() {
-  fetch("https://shagertk.profneer.com/api/tree_creator/family-tree", {
+  fetch("https://shajara.tech/shagertk_project/public/api/tree_creator/family-tree", {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -32,12 +32,12 @@ function loadTreeData() {
 
       // تعيين الصور مع قيم افتراضية إذا لم تكن موجودة
       document.getElementById("cover-image").src = tree.cover_image
-        ? `https://shagertk.profneer.com/storage/${tree.cover_image}`
-        : "https://shagertk.profneer.com/storage/default_images/default_cover.jpg";
+        ? `http://127.0.0.1:8001/storage/${tree.cover_image}`
+        : "http://127.0.0.1:8001/storage/default_images/default_cover.jpg";
 
       document.getElementById("family-logo").src = tree.logo_image
-        ? `https://shagertk.profneer.com/storage/${tree.logo_image}`
-        : "https://shagertk.profneer.com/storage/default_images/default_logo.jpg";
+        ? `http://127.0.0.1:8001/storage/${tree.logo_image}`
+        : "http://127.0.0.1:8001/storage/default_images/default_logo.jpg";
 
       document.getElementById("family-name").textContent =
         tree.tree_name || "اسم العائلة";
@@ -66,7 +66,7 @@ function uploadImages(files) {
     formData.append("logo_image", files.logo_image);
   }
 
-  fetch(`https://shagertk.profneer.com/api/tree_creator/family-tree/${treeId}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/tree_creator/family-tree/${treeId}`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -87,7 +87,7 @@ function uploadImages(files) {
       }
 
       const timestamp = new Date().getTime();
-      const baseUrl = "https://shagertk.profneer.com/storage/";
+      const baseUrl = "http://127.0.0.1:8001/storage/";
 
       if (files.cover_image && data.data.cover_image) {
         const newCoverUrl = `${baseUrl}${data.data.cover_image}?t=${timestamp}`;
@@ -120,7 +120,7 @@ const searchInput = document.querySelector(".search-input");
 const tableBody = document.getElementById("transactionsTableBody");
 
 // عند جلب البيانات أول مرة
-fetch("https://shagertk.profneer.com/api/tree_creator/family-members-data", {
+fetch("https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data", {
   method: "GET",
   headers: {
     Authorization: `Bearer ${token}`,
@@ -226,7 +226,7 @@ function renderTablePage(page = 1) {
         <div class="d-flex align-items-center justify-content-center text-end gap-3">
           <div><img src="${
             member.profile_picture
-              ? `https://shagertk.profneer.com/storage/${member.profile_picture}`
+              ? `http://127.0.0.1:8001/storage/${member.profile_picture}`
               : "images/tree 1.png"
           }" alt="" class="img-member rounded-pill"></div>
           <div>
@@ -272,7 +272,7 @@ function renderTablePage(page = 1) {
 }
 
 // جلب البيانات وتخزينها
-fetch("https://shagertk.profneer.com/api/tree_creator/family-members-data", {
+fetch("https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data", {
   method: "GET",
   headers: {
     Authorization: `Bearer ${token}`,
@@ -308,7 +308,7 @@ document.addEventListener("click", function (e) {
     const memberId = e.target.dataset.id;
 
     fetch(
-      `https://shagertk.profneer.com/api/tree_creator/family-members-data/${memberId}`,
+      `https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data/${memberId}`,
       {
         method: "PUT",
         headers: {
@@ -336,7 +336,7 @@ document.addEventListener("click", function (e) {
 
     if (confirm("هل أنت متأكد من حذف هذا العضو؟")) {
       fetch(
-        `https://shagertk.profneer.com/api/tree_creator/family-members-data/${memberId}`,
+        `https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data/${memberId}`,
         {
           method: "DELETE",
           headers: {
@@ -368,7 +368,7 @@ document.addEventListener("click", function (e) {
     const memberId = e.target.dataset.id;
 
     fetch(
-      `https://shagertk.profneer.com/api/tree_creator/family-members-data/${memberId}`,
+      `https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data/${memberId}`,
       {
         method: "GET",
         headers: {
@@ -404,7 +404,7 @@ document.addEventListener("click", function (e) {
         if (member.profile_picture) {
           document.getElementById(
             "previewImage"
-          ).src = `https://shagertk.profneer.com/storage/${member.profile_picture}`;
+          ).src = `http://127.0.0.1:8001/storage/${member.profile_picture}`;
         }
 
         const modal = new bootstrap.Modal(
@@ -457,7 +457,7 @@ document.getElementById("userForm").addEventListener("submit", function (e) {
   const profileFile = document.getElementById("profile_picture").files[0];
   if (profileFile) formData.append("profile_picture", profileFile);
 
-  let url = "https://shagertk.profneer.com/api/tree_creator/family-members-data";
+  let url = "https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data";
   let method = "POST";
 
   if (isEditMode) {
@@ -553,7 +553,7 @@ document
 
       try {
         const res = await fetch(
-          "https://shagertk.profneer.com/api/tree_creator/family-parents",
+          "https://shajara.tech/shagertk_project/public/api/tree_creator/family-parents",
           {
             method: "GET",
             headers: {
@@ -749,7 +749,7 @@ function transformTreeNode(node) {
   // الصورة الشخصية حسب الجنس
   let profileImage;
   if (node.profile_picture) {
-    profileImage = `https://shagertk.profneer.com/storage/${node.profile_picture}`;
+    profileImage = `http://127.0.0.1:8001/storage/${node.profile_picture}`;
   } else {
     // تحديد الصورة حسب الجنس من صلة القرابة
     if (node.relation === "father" || node.relation === "son") {
@@ -794,7 +794,7 @@ function transformTreeNode(node) {
 async function loadAndRenderTree() {
   try {
     const res = await fetch(
-      "https://shagertk.profneer.com/api/tree_creator/family-tree-design",
+      "https://shajara.tech/shagertk_project/public/api/tree_creator/family-tree-design",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -892,7 +892,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -915,7 +915,7 @@ document.addEventListener("DOMContentLoaded", function () {
 // دالة تحميل القالب المحدد للمستخدم
 function loadUserTemplateAndRender() {
   // جلب معلومات المستخدم لمعرفة القالب المحدد
-  fetch("https://shagertk.profneer.com/api/tree_creator/family-tree-design", {
+  fetch("https://shajara.tech/shagertk_project/public/api/tree_creator/family-tree-design", {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
@@ -942,7 +942,7 @@ function loadUserTemplateAndRender() {
 
 // Template 1 - Traditional Treant
 function loadAndRenderTemplate1() {
-  fetch("https://shagertk.profneer.com/api/tree_creator/family-tree-design", {
+  fetch("https://shajara.tech/shagertk_project/public/api/tree_creator/family-tree-design", {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
@@ -962,7 +962,7 @@ function loadAndRenderTemplate1() {
 
 // Template 2 - Advanced Family Tree
 function loadFamilyMembersAndBuildTemplate2() {
-  fetch("https://shagertk.profneer.com/api/tree_creator/family-members-data", {
+  fetch("https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data", {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -1749,7 +1749,7 @@ function reloadTableAndTree() {
   console.log("🔄 إعادة تحميل البيانات...");
 
   // إعادة تحميل بيانات الجدول
-  fetch("https://shagertk.profneer.com/api/tree_creator/family-members-data", {
+  fetch("https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data", {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -2145,7 +2145,7 @@ function transformTreeNode(node) {
   // صورة العضو
   let profileImage;
   if (node.profile_picture) {
-    profileImage = `https://shagertk.profneer.com/storage/${node.profile_picture}`;
+    profileImage = `http://127.0.0.1:8001/storage/${node.profile_picture}`;
   } else {
     if (node.relation === "father" || node.relation === "son") {
       profileImage = "images/hugeicons_male-02.png";
@@ -2186,7 +2186,7 @@ function transformTreeNode(node) {
 async function loadAndRenderTreeTemplate3() {
   try {
     const res = await fetch(
-      "https://shagertk.profneer.com/api/tree_creator/family-tree-design",
+      "https://shajara.tech/shagertk_project/public/api/tree_creator/family-tree-design",
       {
         headers: {
           Authorization: `Bearer ${token}`,

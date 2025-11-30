@@ -22,7 +22,7 @@ if (user && user.role) {
 document.addEventListener("DOMContentLoaded", async () => {
   try {
     const response = await fetch(
-      `https://shagertk.profneer.com/api/user-profiles/${user.id}`,
+      `https://shajara.tech/shagertk_project/public/api/user-profiles/${user.id}`,
       {
         method: "GET",
         headers: {
@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // الصورة الشخصية
     if (userData.profile_picture) {
-      const imgUrl = `https://shagertk.profneer.com/storage/${userData.profile_picture}`;
+      const imgUrl = `http://127.0.0.1:8001/storage/${userData.profile_picture}`;
       document.getElementById("previewImage").src = imgUrl;
       document.querySelector(".profile").src = imgUrl;
     } else {
@@ -158,7 +158,7 @@ document
 
     try {
       const response = await fetch(
-        `https://shagertk.profneer.com/api/user-profiles/${user.id}`,
+        `https://shajara.tech/shagertk_project/public/api/user-profiles/${user.id}`,
         {
           method: "POST",
           headers: {
@@ -180,7 +180,7 @@ document
 
         // ✅ تحديث صورة الهيدر بعد الحفظ
         if (result.profile?.profile_picture) {
-          const newImgUrl = `https://shagertk.profneer.com/storage/${result.profile.profile_picture}`;
+          const newImgUrl = `http://127.0.0.1:8001/storage/${result.profile.profile_picture}`;
           document.querySelector(".profile").src = newImgUrl;
         }
 
@@ -230,7 +230,7 @@ if (deleteBtn) {
     try {
       console.log("إرسال طلب حذف الحساب...");
       const res = await axios.delete(
-        `https://shagertk.profneer.com/api/user-profiles/${userId}`,
+        `https://shajara.tech/shagertk_project/public/api/user-profiles/${userId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -275,7 +275,7 @@ async function updateFooterSettings() {
   if (!token) return; // إذا لم يكن هناك توكن، نتوقف
 
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/settings", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/settings", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });

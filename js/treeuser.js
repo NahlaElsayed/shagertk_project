@@ -114,7 +114,7 @@ function loadTreeData() {
   isLoadingTreeData = true;
   console.log("🔄 تحميل بيانات الشجرة...");
 
-  fetch("https://shagertk.profneer.com/api/tree_creator/family-tree", {
+  fetch("https://shajara.tech/shagertk_project/public/api/tree_creator/family-tree", {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -150,14 +150,14 @@ function loadTreeData() {
 
       if (coverImg) {
         coverImg.src = tree.cover_image
-          ? `https://shagertk.profneer.com/storage/${tree.cover_image}`
-          : "https://shagertk.profneer.com/storage/default_images/default_cover.jpg";
+          ? `http://127.0.0.1:8001/storage/${tree.cover_image}`
+          : "http://127.0.0.1:8001/storage/default_images/default_cover.jpg";
       }
 
       if (logoImg) {
         logoImg.src = tree.logo_image
-          ? `https://shagertk.profneer.com/storage/${tree.logo_image}`
-          : "https://shagertk.profneer.com/storage/default_images/default_logo.jpg";
+          ? `http://127.0.0.1:8001/storage/${tree.logo_image}`
+          : "http://127.0.0.1:8001/storage/default_images/default_logo.jpg";
       }
 
       if (familyNameEl) {
@@ -200,7 +200,7 @@ function uploadImages(files) {
     formData.append("logo_image", files.logo_image);
   }
 
-  fetch(`https://shagertk.profneer.com/api/tree_creator/family-tree/${treeId}`, {
+  fetch(`https://shajara.tech/shagertk_project/public/api/tree_creator/family-tree/${treeId}`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -221,7 +221,7 @@ function uploadImages(files) {
       }
 
       const timestamp = new Date().getTime();
-      const baseUrl = "https://shagertk.profneer.com/storage/";
+      const baseUrl = "http://127.0.0.1:8001/storage/";
 
       if (files.cover_image && data.data.cover_image) {
         const newCoverUrl = `${baseUrl}${data.data.cover_image}?t=${timestamp}`;
@@ -260,7 +260,7 @@ const searchInput = document.querySelector(".search-input");
 const tableBody = document.getElementById("transactionsTableBody");
 
 // عند جلب البيانات أول مرة
-fetch("https://shagertk.profneer.com/api/tree_creator/family-members-data", {
+fetch("https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data", {
   method: "GET",
   headers: {
     Authorization: `Bearer ${token}`,
@@ -353,7 +353,7 @@ function renderTablePage(page = 1) {
         <div class="d-flex align-items-center justify-content-center text-end gap-3">
           <div><img src="${
             member.profile_picture
-              ? `https://shagertk.profneer.com/storage/${member.profile_picture}`
+              ? `http://127.0.0.1:8001/storage/${member.profile_picture}`
               : "images/tree 1.png"
           }" alt="" class="img-member rounded-pill"></div>
           <div>
@@ -404,7 +404,7 @@ function renderTablePage(page = 1) {
 }
 
 // جلب البيانات وتخزينها
-fetch("https://shagertk.profneer.com/api/tree_creator/family-members-data", {
+fetch("https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data", {
   method: "GET",
   headers: {
     Authorization: `Bearer ${token}`,
@@ -454,7 +454,7 @@ document.addEventListener("click", function (e) {
     e.preventDefault();
 
     fetch(
-      `https://shagertk.profneer.com/api/tree_creator/family-members-data/${editMemberId}`,
+      `https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data/${editMemberId}`,
       {
         method: "PUT",
         headers: {
@@ -579,7 +579,7 @@ document.addEventListener("click", function (e) {
 
       // إرسال طلب الحذف
       fetch(
-        `https://shagertk.profneer.com/api/tree_creator/family-members-data/${memberId}`,
+        `https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data/${memberId}`,
         {
           method: "DELETE",
           headers: {
@@ -677,7 +677,7 @@ document.addEventListener("click", function (e) {
     const memberId = e.target.dataset.id;
 
     fetch(
-      `https://shagertk.profneer.com/api/tree_creator/family-members-data/${memberId}`,
+      `https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data/${memberId}`,
       {
         method: "GET",
         headers: {
@@ -713,7 +713,7 @@ document.addEventListener("click", function (e) {
         if (member.profile_picture) {
           document.getElementById(
             "previewImage"
-          ).src = `https://shagertk.profneer.com/storage/${member.profile_picture}`;
+          ).src = `http://127.0.0.1:8001/storage/${member.profile_picture}`;
         }
 
         const modal = new bootstrap.Modal(
@@ -766,7 +766,7 @@ document.getElementById("userForm").addEventListener("submit", function (e) {
   const profileFile = document.getElementById("profile_picture").files[0];
   if (profileFile) formData.append("profile_picture", profileFile);
 
-  let url = "https://shagertk.profneer.com/api/tree_creator/family-members-data";
+  let url = "https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data";
   let method = "POST";
 
   if (isEditMode) {
@@ -892,7 +892,7 @@ document
 
       try {
         const res = await fetch(
-          "https://shagertk.profneer.com/api/tree_creator/family-parents",
+          "https://shajara.tech/shagertk_project/public/api/tree_creator/family-parents",
           {
             method: "GET",
             headers: {
@@ -993,7 +993,7 @@ function reloadTableAndTree() {
   }
 
   // إعادة تحميل بيانات الجدول
-  fetch("https://shagertk.profneer.com/api/tree_creator/family-members-data", {
+  fetch("https://shajara.tech/shagertk_project/public/api/tree_creator/family-members-data", {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -1151,7 +1151,7 @@ FamilyTree.templates.familyRoot.node =
   '<text style="font-size: 20px; font-weight:bold;" fill="#000" x="125" y="50" text-anchor="middle">{val}</text>';
 
 // ======================= Fetch API ======================= //
-fetch("https://shagertk.profneer.com/api/test-tree", {
+fetch("https://shajara.tech/shagertk_project/public/api/test-tree", {
   headers: {
     Authorization: `Bearer ${token}`,
     Accept: "application/json",
@@ -1295,7 +1295,7 @@ const expandIconFemale2 =
 FamilyTree.templates.template2_male.plus = expandIconMale2;
 FamilyTree.templates.template2_female.plus = expandIconFemale2;
 
-fetch("https://shagertk.profneer.com/api/test-tree", {
+fetch("https://shajara.tech/shagertk_project/public/api/test-tree", {
   headers: {
     Authorization: `Bearer ${token}`,
     Accept: "application/json",
@@ -1405,7 +1405,7 @@ FamilyTree.templates.card_male.field_3 = `<text style="font-size: 14px;" fill="#
 FamilyTree.templates.card_female.field_3 = `<text style="font-size: 14px;" fill="#333" x="90" y="225" text-anchor="middle">📞 {val}</text>`;
 
 // ======================= جلب البيانات من الـ API ======================= //
-fetch("https://shagertk.profneer.com/api/test-tree", {
+fetch("https://shajara.tech/shagertk_project/public/api/test-tree", {
   method: "GET",
   headers: {
     Authorization: `Bearer ${token}`,
@@ -1498,7 +1498,7 @@ FamilyTree.templates.sriniz4_female.field_1 =
   '<text style="font-size: 12px; font-weight: 400;" fill="rgba(65, 65, 65, 1)" x="170" y="60">{val}🎂</text>';
 
 // ==================== Fetch API ==================== //
-fetch("https://shagertk.profneer.com/api/test-tree", {
+fetch("https://shajara.tech/shagertk_project/public/api/test-tree", {
   headers: {
     Authorization: `Bearer ${token}`,
     Accept: "application/json",
@@ -1600,7 +1600,7 @@ FamilyTree.templates.sriniz5_female.field_0 =
   '<text style="font-size: 16px; font-weight: 700; text-anchor: middle;" fill="#fff" x="70" y="163">{val}</text>';
 
 // ==================== Fetch API ==================== //
-fetch("https://shagertk.profneer.com/api/test-tree", {
+fetch("https://shajara.tech/shagertk_project/public/api/test-tree", {
   headers: {
     Authorization: `Bearer ${token}`,
     Accept: "application/json",
@@ -1690,7 +1690,7 @@ FamilyTree.templates.sriniz6_female.field_0 =
   '<text style="font-size: 16px; font-weight: 700; text-anchor: middle;" fill="#fff" x="70" y="80">{val}</text>';
 
 // ==================== Fetch API ==================== //
-fetch("https://shagertk.profneer.com/api/test-tree", {
+fetch("https://shajara.tech/shagertk_project/public/api/test-tree", {
   headers: {
     Authorization: `Bearer ${token}`,
     Accept: "application/json",
@@ -1778,7 +1778,7 @@ FamilyTree.templates.sriniz7_female.field_0 =
   '<text style="font-size: 16px; font-weight: 700; text-anchor: middle;" fill="#fff" x="70" y="80">{val}</text>';
 
 // ==================== Fetch API ==================== //
-fetch("https://shagertk.profneer.com/api/test-tree", {
+fetch("https://shajara.tech/shagertk_project/public/api/test-tree", {
   headers: {
     Authorization: `Bearer ${token}`,
     Accept: "application/json",
@@ -1879,7 +1879,7 @@ FamilyTree.templates.sriniz8_female.field_1 =
   '<text style="font-size: 12px; font-weight: 400;" fill="rgba(51, 51, 51, 1)" x="170" y="65">{val}</text>';
 
 // ==================== Fetch API ==================== //
-fetch("https://shagertk.profneer.com/api/test-tree", {
+fetch("https://shajara.tech/shagertk_project/public/api/test-tree", {
   headers: {
     Authorization: `Bearer ${token}`,
     Accept: "application/json",
@@ -2012,7 +2012,7 @@ const expandIconFemale9 =
 FamilyTree.templates.template9_male.plus = expandIconMale9;
 FamilyTree.templates.template9_female.plus = expandIconFemale9;
 
-fetch("https://shagertk.profneer.com/api/test-tree", {
+fetch("https://shajara.tech/shagertk_project/public/api/test-tree", {
   headers: {
     Authorization: `Bearer ${token}`,
     Accept: "application/json",
@@ -2119,7 +2119,7 @@ FamilyTree.templates.card2_male.field_3 = `<text style="font-size: 14px;" fill="
 FamilyTree.templates.card2_female.field_3 = `<text style="font-size: 14px;" fill="#333" x="90" y="225" text-anchor="middle">📞 {val}</text>`;
 
 // ======================= جلب البيانات من الـ API ======================= //
-fetch("https://shagertk.profneer.com/api/test-tree", {
+fetch("https://shajara.tech/shagertk_project/public/api/test-tree", {
   method: "GET",
   headers: {
     Authorization: `Bearer ${token}`,
@@ -2181,7 +2181,7 @@ async function loadFamilyData() {
     console.log("🔄 بدء تحميل البيانات من API...");
     showLoadingIndicator();
 
-    const response = await fetch("https://shagertk.profneer.com/api/test-tree", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/test-tree", {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -2600,7 +2600,7 @@ async function loadFamilyDataWithTemplate() {
     console.log("🔄 بدء تحميل البيانات من API...");
     showLoadingIndicator();
 
-    const response = await fetch("https://shagertk.profneer.com/api/test-tree", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/test-tree", {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -2729,7 +2729,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

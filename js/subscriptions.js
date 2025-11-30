@@ -19,7 +19,7 @@ searchInput.addEventListener("input", () => {
 
 async function fetchSubscriptions(search = "") {
   const res = await fetch(
-    `https://shagertk.profneer.com/api/admin/subscriptions?page=${currentPage}&search=${encodeURIComponent(
+    `https://shajara.tech/shagertk_project/public/api/admin/subscriptions?page=${currentPage}&search=${encodeURIComponent(
       search
     )}`,
     {
@@ -56,7 +56,7 @@ async function fetchSubscriptions(search = "") {
         <div>
            <img src="${
              sub.user.profile_picture
-               ? `https://shagertk.profneer.com/storage/${sub.user.profile_picture}`
+               ? `http://127.0.0.1:8001/storage/${sub.user.profile_picture}`
                : "../images/tree 1.png"
            }" 
                  class="rounded-circle" width="40" height="40"
@@ -163,12 +163,12 @@ function getCorrectImageUrl(imagePath) {
   }
 
   // مسار نسبي، أضف Laravel server
-  return `https://shagertk.profneer.com/storage/${imagePath}`;
+  return `http://127.0.0.1:8001/storage/${imagePath}`;
 }
 
 async function loadSettings() {
   try {
-    const response = await fetch("https://shagertk.profneer.com/api/admin/settings", {
+    const response = await fetch("https://shajara.tech/shagertk_project/public/api/admin/settings", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -243,7 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        const response = await fetch("https://shagertk.profneer.com/api/logout", {
+        const response = await fetch("https://shajara.tech/shagertk_project/public/api/logout", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,
