@@ -66,8 +66,8 @@ Route::post('/password/verify-otp-only', [OtpLoginController::class, 'verifyOtp'
 
 // google register & login
 
-Route::get('/auth/google/redirect', [SocialAuthController::class, 'redirectToGoogle']);
-Route::get('/auth/google/callback', [SocialAuthController::class, 'handleGoogleCallback']);
+// Route::get('/auth/google/redirect', [SocialAuthController::class, 'redirectToGoogle']);
+// Route::get('/auth/google/callback', [SocialAuthController::class, 'handleGoogleCallback']);
 
 // password reset
 
@@ -266,7 +266,7 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
 Route::get('/admin/promotions', [PromotionController::class, 'index']);
 
 
-// transactions 
+// transactions
 Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
     Route::post('/transactions', [TransactionsController::class, 'store']);
     Route::get('/transactions/{id}', [TransactionsController::class, 'show']);
