@@ -214,6 +214,60 @@ class UserController extends Controller
         return response()->json($query->paginate(6));
     }
 
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'relationship' => 'nullable|in:أب,زوج,ابن',
+            'family_tree_id' => 'nullable|exists:family_trees,id',
+            'phone' => 'nullable|string|max:20|regex:/^[0-9]+$/',
+            'job' => 'nullable|string|max:255',
+            'life_status' => 'nullable|in:على قيد الحياة,متوفى',
+            'birth_date' => 'nullable|date',
+            'social_status' => 'nullable|in:أعزب,متزوج',
+            'status' => 'nullable|in:نشط,معلق,غير نشط',
+            'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        // Generate name from first_name and last_name
+        $validated['name'] = trim($validated['first_name'] . ' ' . $validated['last_name']);
+        
+        // Generate unique email if not provided
+        if (!$request->has('email') || empty($request->email)) {
+            $baseEmail = strtolower(str_replace(' ', '.', $validated['name'])) . '@example.com';
+            $email = $baseEmail;
+            $counter = 1;
+            while (User::where('email', $email)->exists()) {
+                $email = str_replace('@example.com', $counter . '@example.com', $baseEmail);
+                $counter++;
+            }
+            $validated['email'] = $email;
+        } else {
+            $validated['email'] = $request->email;
+        }
+
+        // Generate password if not provided
+        if (!$request->has('password') || empty($request->password)) {
+            $validated['password'] = Hash::make('password123'); // Default password
+        } else {
+            $validated['password'] = Hash::make($request->password);
+        }
+
+        if ($request->hasFile('profile_picture')) {
+            $validated['profile_picture'] = $this->uploadProfileImage($request->file('profile_picture'));
+        }
+
+        $validated['role'] = 'user';
+        $validated['membership_type'] = 'member';
+
+        $user = User::create($validated);
+
+        return response()->json([
+            'message' => 'تم إنشاء المستخدم بنجاح',
+            'user' => $user
+        ], 201);
+    }
 
     public function updateStatus(Request $request, User $user)
     {

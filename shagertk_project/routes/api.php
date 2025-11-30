@@ -25,6 +25,7 @@ use App\Http\Controllers\TransactionsController;
 use App\Http\Controllers\PaymentsController;
 use App\Http\Controllers\SecureDataController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\NotificationController;
 
 
 // ==============================================
@@ -140,6 +141,14 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::delete('/messages/{id}', [MessageController::class, 'destroy']);
 });
 
+// Notification Routes
+Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/notifications/users', [NotificationController::class, 'getUsers']);
+    Route::post('/notifications/send', [NotificationController::class, 'sendNotification']);
+    Route::post('/notifications/send-to-all', [NotificationController::class, 'sendToAll']);
+    Route::get('/notifications/actions', [NotificationController::class, 'getAdminActions']);
+});
+
 // ================================================================================
 
 // compliments routes
@@ -157,6 +166,10 @@ Route::middleware('auth:sanctum')->get('/view-all/{id}', [ComplaintController::c
 
 Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
     Route::get('/tree-templates', [TreeTemplateController::class, 'index']);
+    Route::get('/tree-templates/{id}', [TreeTemplateController::class, 'show']);
+    Route::match(['put', 'post'], '/tree-templates/{id}', [TreeTemplateController::class, 'update']);
+    
+    Route::get('/family-trees', [FamilyTreeController::class, 'getAllTrees']);
 
     Route::get('/activities', [ActivityController::class, 'index']);
     Route::put('/activities/{activity}', [ActivityController::class, 'update']);

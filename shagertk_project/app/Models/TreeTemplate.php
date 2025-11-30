@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class TreeTemplate extends Model
 {
-    protected $fillable = ['name', 'image', 'description'];
+    protected $fillable = ['name', 'image', 'description', 'price', 'is_default'];
 
     protected $appends = ['image_url'];
     public function getImageUrlAttribute()

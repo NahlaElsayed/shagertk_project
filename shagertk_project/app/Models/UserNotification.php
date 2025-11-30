@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class UserNotification extends Model
 {
-    protected $fillable = ['user_id', 'message', 'date', 'time', 'icon'];
+    protected $fillable = ['user_id', 'title', 'message', 'date', 'time', 'icon'];
 
     public function user()
     {
